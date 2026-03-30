@@ -1,0 +1,32 @@
+CREATE TABLE usuarios (
+  id int auto_increment primary key,
+  nome varchar(255),
+  cpf varchar(14) unique,
+  data_nascimento date,
+  email varchar(120) unique,
+  senha varchar(255),
+  saldo decimal(10,3) default 0
+);
+
+
+CREATE TABLE Transacoes (
+  id int auto_increment primary key,
+  usuario_id int,
+  descricao varchar(255),
+  valor decimal(10,3),
+  tipo ENUM('Despesa','Receita'),
+  criada_em timestamp default current_timestamp,
+  
+  foreign key (usuario_id) references usuarios(id)
+);
+
+CREATE TABLE Meta (
+  id int auto_increment primary key,
+  usuario_id int,
+  descricao varchar(255),
+  valor_meta decimal(10,3) not null,
+  valor_atual decimal(10,3) default 0,
+  prazo date,
+  
+  foreign key (usuario_id) references usuarios(id)
+);

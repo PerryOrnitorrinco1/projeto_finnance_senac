@@ -1,0 +1,54 @@
+const form = document.querySelector('.box-cadastro');
+
+const divMensagem = document.querySelector('.mensagem');
+
+function mostrarMensagem(texto, tipo = 'erro') {
+    if (!divMensagem) return;
+
+    divMensagem.textContent = texto;
+    divMensagem.className = `mensagem ${tipo}`;
+    divMensagem.style.display = 'block';
+}
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nome = document.querySelector('[name=nome]').value.trim();
+    const cpf = document.querySelector('[name=cpf]').value;
+    const dataNascimento = document.querySelector('[name=data_nascimento]').value;
+    const senha = document.querySelector('[name=senha]').value;
+    const confirmarSenha = document.querySelector('[name=confirmar_senha]').value;
+
+    const limparcpf = cpf.replace(/\D/g, '');
+
+    if (limparcpf.length !== 11) {
+        mostrarMensagem('CPF invalido');
+        return;
+    }   
+
+    if (senha !== confirmarSenha) {
+        mostrarMensagem('Senhas não coincidem');
+        return;
+
+    }
+
+    const dataAtual = new Date();
+    const dataNasc = new Date(dataNascimento);
+
+    let idade = dataAtual.getFullYear() - dataNasc.getFullYear();
+    const mes = dataAtual.getMonth() - dataNasc.getMonth();
+
+    if (mes < 0 || (mes === 0 && dataAtual.getDate() < dataNasc.getDate())) {
+        idade--;
+    }
+
+    if (idade < 16) {
+        mostrarMensagem('Voce deve ter pelo menos 16 anos para se cadastrar');
+        return;
+    }
+
+    form.submit();
+
+
+
+});

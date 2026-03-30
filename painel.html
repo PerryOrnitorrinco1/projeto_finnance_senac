@@ -1,0 +1,67 @@
+function mostrarSecao(idSecao) {
+    // Esconde todas as seções
+    document.querySelectorAll('.secao').forEach(secao => {
+        secao.classList.remove('ativa');
+    });
+
+    const secaoAlvo = document.getElementById(idSecao);
+    if (secaoAlvo) {
+        secaoAlvo.classList.add('ativa');
+    }
+}
+
+function salvarEntrada() { enviarDados("entrada"); }
+function salvarSaida() { enviarDados("saida"); }
+
+function salvarMeta() {
+    const nome = document.getElementById('nome-meta').value;
+    const valor = document.getElementById('valor-meta').value;
+    const prazo = document.getElementById('prazo-meta').value; // Captura a data
+
+    const formData = new FormData();
+    formData.append("descricao", nome);
+    formData.append("valor_meta", valor);
+    formData.append("prazo", prazo); 
+    formData.append("tipo", "meta");
+
+    fetch("salvar_entrada_saida.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(res => {
+        if (res.trim() === "sucesso") {
+            location.reload();
+        }
+    });
+}
+
+function enviarDados(tipo) {
+    const desc = document.getElementById(`desc-${tipo}`).value.trim();
+    const valor = document.getElementById(`valor-${tipo}`).value;
+
+    if (!desc || valor <= 0) {
+        alert("Preencha a descrição e um valor válido!");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("descricao", desc);
+    formData.append("valor", valor);
+    formData.append("tipo", tipo);
+
+    fetch("salvar_entrada_saida.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.text())
+    .then(resultado => {
+
+        window.location.reload(); 
+    })
+    .catch(erro => console.error("Erro:", erro));
+}
+
+function logout() {
+    window.location.href = "logout.php";
+}

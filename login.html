@@ -1,0 +1,27 @@
+const form = document.getElementById('form-login');
+const divMensagem = document.getElementById('mensagens');
+
+function mostrarMensagem(texto, tipo = 'erro') {
+    if(!divMensagem) {
+        alert(texto);
+        return;
+    }
+
+divMensagem.textContent = texto;
+divMensagem.className = `mensagem ${tipo}`;
+
+}
+
+form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const senha = document.getElementById('senha').value;
+
+    if(!email || !senha) {
+        mostrarMensagem('Preencha todos os campos');
+        return;
+    }
+
+    form.submit();
+});
